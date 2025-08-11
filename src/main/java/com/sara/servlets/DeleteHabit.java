@@ -20,8 +20,8 @@ public class DeleteHabit extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
 	private final String url = "jdbc:mysql://localhost:3306/habit_tracker";
-    private final String admin = "root";
-    private final String admin_pass = "root@123";
+    private final String admin = "db_user";
+    private final String admin_pass = "db_pass";
     public DeleteHabit() {
         // TODO Auto-generated constructor stub
     }

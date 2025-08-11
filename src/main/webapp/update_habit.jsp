@@ -16,10 +16,13 @@
    
     // Get today's date in yyyy-MM-dd format (required by HTML5 date input)
     java.time.LocalDate today = java.time.LocalDate.now();
+    final String url = "jdbc:mysql://localhost:3306/habit_tracker";
+    final String admin = "db_user";
+    final String admin_pass = "db_pass";
 
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
-        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/habit_tracker", "root", "root@123");
+        Connection con = DriverManager.getConnection(url,admin,admin_pass);
         String s1 = "select id, habit_name,start_date from habits where uname=?";
         PreparedStatement p1 = con.prepareStatement(s1);
         p1.setString(1, uname);
@@ -32,7 +35,6 @@
          /*   Date stdate = rs.getDate("start_date");
             LocalDate local=stdate.toLocalDate();
             String format=local.toString();
-            
             hb.put("date", format);*/
             hbs.add(hb); 
         }

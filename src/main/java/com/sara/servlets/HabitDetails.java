@@ -18,7 +18,9 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/HabitDetails")
 public class HabitDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
+	private final String url = "jdbc:mysql://localhost:3306/habit_tracker";
+    private final String admin = "db_user";
+    private final String admin_pass = "db_pass";
     /**
      * Default constructor. 
      */
@@ -44,9 +46,7 @@ public class HabitDetails extends HttpServlet {
 	        return;
 	    }
 
-	    String url = "jdbc:mysql://localhost:3306/habit_tracker";
-	    String user = "root";
-	    String pass = "root@123";
+	    
 
 	    Connection conn = null;
 	    PreparedStatement ps = null;
@@ -55,7 +55,7 @@ public class HabitDetails extends HttpServlet {
 
 	    try {
 	        Class.forName("com.mysql.cj.jdbc.Driver");
-	        conn = DriverManager.getConnection(url, user, pass);
+	        conn = DriverManager.getConnection(url, admin, admin_pass);
 
 	        String sql = "SELECT * FROM habits WHERE id = ?";
 	        ps = conn.prepareStatement(sql);

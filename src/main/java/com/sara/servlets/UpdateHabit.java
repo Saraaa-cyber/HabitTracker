@@ -24,10 +24,9 @@ import jakarta.servlet.http.HttpSession;
 ("/UpdateHabit")
 public class UpdateHabit extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
-    /**
-     * Default constructor. 
-     */
+	private final String url = "jdbc:mysql://localhost:3306/habit_tracker";
+    private final String admin = "db_user";
+    private final String admin_pass = "db_pass";
     public UpdateHabit() {
         // TODO Auto-generated constructor stub
     }
@@ -48,7 +47,7 @@ public class UpdateHabit extends HttpServlet {
 		ResultSet rs1 = null, rs2 = null;
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
-			con=DriverManager.getConnection("jdbc:mysql://localhost:3306/habit_tracker", "root", "root@123");
+			con=DriverManager.getConnection(url, admin, admin_pass);
 			String s1="select * from habit_status where habit_id=? and status_date=?";
 			p1=con.prepareStatement(s1);
 			p1.setInt(1, hb_id);

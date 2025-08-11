@@ -24,9 +24,9 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/Login")
 public class Login extends HttpServlet implements Servlet {
 	private static final long serialVersionUID = 1L;
-	private   String url="jdbc:mysql://localhost:3306/habit_tracker";
-	private String admin="root";
-	private final String admin_pass="root@123";
+	private String url="jdbc:mysql://localhost:3306/habit_tracker";
+	private String admin="db_user";
+	private String admin_pass="db_pass";
 
     /**
      * Default constructor. 
@@ -44,6 +44,7 @@ public class Login extends HttpServlet implements Servlet {
 			String pass=request.getParameter("pass");
 					
 			Class.forName("com.mysql.cj.jdbc.Driver");
+
 			Connection con=DriverManager.getConnection(url,admin,admin_pass);
 			String s1="select * from users where uname=? and pass=?";
 			PreparedStatement p1=con.prepareStatement(s1);

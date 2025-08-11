@@ -20,10 +20,9 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/AddHabit")
 public class AddHabit extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
-    /**
-     * Default constructor. 
-     */
+	private final String url = "jdbc:mysql://localhost:3306/habit_tracker";
+    private final String admin = "db_user";
+    private final String admin_pass = "db_pass";
     public AddHabit() {
         // TODO Auto-generated constructor stub
     }
@@ -42,7 +41,7 @@ public class AddHabit extends HttpServlet {
 		
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
-			Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/habit_tracker","root","root@123");
+			Connection con=DriverManager.getConnection(url, admin, admin_pass);
 			PreparedStatement p=con.prepareStatement("select * from habits where uname=? and habit_name=?");
 			p.setString(1, uname);
 			p.setString(2,hbname);

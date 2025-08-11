@@ -19,8 +19,8 @@ import jakarta.servlet.http.*;
 public class Register extends HttpServlet implements Servlet {
 	private static final long serialVersionUID = 1L;
 	private final String url="jdbc:mysql://localhost:3306/habit_tracker";
-	private final String admin="root";
-	private final String admin_pass="root@123";
+	private final String admin="db_user";
+	private final String admin_pass="db_pass";
     public Register() {
         // TODO Auto-generated constructor stub
     }
@@ -63,10 +63,11 @@ public class Register extends HttpServlet implements Servlet {
 				}else {
 					session.setAttribute("msg", "Registration failed.Try Again.");
 					response.sendRedirect("register.jsp");
-				}p1.close();
-				p2.close();
-				con.close();
-				rs.close();
+				}
+				if(p1!=null)p1.close();
+				if(p2!=null)p2.close();
+				if(con!=null)con.close();
+				if(rs!=null)rs.close();
 				
 			}
 		} catch (Exception e) {
